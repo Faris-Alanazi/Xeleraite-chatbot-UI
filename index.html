@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Embed Chat Widget</title>
+    <script src="https://unpkg.com/react/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.example.com/chat-widget.umd.js"></script>
+  </head>
+  <body>
+    <div id="chatbot-root"></div>
+    <script>
+      var config = {
+        uuid: 'user-1234',
+        language: 'ltr',
+        chatbot: {
+          avatar: "https://api.example.com/avatar.svg",
+          name: "Chat Bot",
+          description: "I am here to help you.",
+          headerColor: "#333333",
+          footerColor: "#333333",
+          nameColor: "#007bff",
+          nameSize: "1.5rem",
+          descColor: "#666666",
+          descSize: "1rem",
+          messageSize: "1rem",
+          externalIcon: ""
+        },
+        messages: {
+          userColor: "#f8fafc",
+          botColor: "#f8fafc",
+          background: "#1e2e41",
+          textColor: "#1A1A1A",
+          padding: "12px",
+          borderRadius: "10px"
+        },
+        input: {
+          placeholder: "Type your message...",
+          sendButtonColor: "#7bb4d0",
+          sendButtonIcon: "https://example.com/send-icon.svg",
+          inputFieldColor: "#FAFAFA",
+          textColor: "#1A1A1A"
+        },
+        preSendMessages: [
+          "Hello! How can I help you today?"
+        ],
+        popupMessage: {
+          enabled: true,
+          text: "Need help? Chat with us!",
+          textColor: "#FFFFFF",
+          backgroundColor: "#7bb4d0",
+          delay: 5
+        },
+        dimensions: {
+          width: "380px",
+          height: "600px"
+        },
+        animations: {
+          smoothTransitions: true,
+          dynamicResizing: true
+        }
+      };
+
+      ReactDOM.render(
+        React.createElement(window.ChatWidget, { config: config }),
+        document.getElementById('chatbot-root')
+      );
+    </script>
+  </body>
+</html>
